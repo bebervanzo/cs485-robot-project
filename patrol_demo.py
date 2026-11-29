@@ -14,7 +14,7 @@ origin is where the robot STARTED and +x is the direction it was facing, so
 space the lidar has already seen and that is free of furniture.
 """
 
-import time, os, random
+import time, os, random, math
 
 import rclpy
 from geometry_msgs.msg import PoseStamped
@@ -98,6 +98,21 @@ def wait_for_sim_time_and_tf(nav, tf_buffer, base_frame):
             nav.get_logger().warn(f"Waiting: {problem}")
 
 
+def world_to_map(x_world, y_world, spawn_x, spawn_y, spawn_yaw):
+    """Convert a Gazebo world XY point into this robot's initial map frame.
+
+    This assumes the robot's SLAM map origin was initialized at its spawn
+    position and the map +X axis is aligned with its spawn heading.
+    """
+    dx = float(x_world) - float(spawn_x)
+    dy = float(y_world) - float(spawn_y)
+    c = math.cos(float(spawn_yaw))
+    s = math.sin(float(spawn_yaw))
+    x_map = c * dx + s * dy
+    y_map = -s * dx + c * dy
+    return (x_map, y_map)
+
+
 def make_pose(nav, x, y):
     pose = PoseStamped()
     pose.header.frame_id = "map"
@@ -154,7 +169,13 @@ def main():
     rclpy.init()
     nav = BasicNavigator()  # namespace + use_sim_time come from --ros-args
     nav.declare_parameter("base_frame", "base_footprint")
+    nav.declare_parameter("spawn_x", 0.0)
+    nav.declare_parameter("spawn_y", 0.0)
+    nav.declare_parameter("spawn_yaw", 0.0)
     base_frame = nav.get_parameter("base_frame").value
+    spawn_x = nav.get_parameter("spawn_x").value
+    spawn_y = nav.get_parameter("spawn_y").value
+    spawn_yaw = nav.get_parameter("spawn_yaw").value
     tf_buffer = Buffer(node=nav)
     tf_listener = TransformListener(tf_buffer, nav)
 
@@ -165,11 +186,21 @@ def main():
         if route is None:
             nav.get_logger().warn(f"No route for namespace '{robot}', using the default route.")
             route = ROUTES["default"]
-        nav.get_logger().info(f"Patrol node up for '{robot or '(no namespace)'}'")
+
+        # The CSV contains absolute Gazebo-world coordinates. Nav2 goals must
+        # be expressed in this robot's own SLAM map frame.
+        map_route = [
+            world_to_map(x, y, spawn_x, spawn_y, spawn_yaw)
+            for x, y in route
+        ]
+        nav.get_logger().info(
+            f"Patrol node up for '{robot or '(no namespace)'}'. "
+            f"Global CSV route: {route}; map-frame route: {map_route}"
+        )
 
         wait_for_nav2(nav)
         wait_for_sim_time_and_tf(nav, tf_buffer, base_frame)
-        code = patrol(nav, route)
+        code = patrol(nav, map_route)
     except (KeyboardInterrupt, ExternalShutdownException):
         try:
             nav.cancelTask()
