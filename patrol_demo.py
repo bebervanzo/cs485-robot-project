@@ -14,7 +14,7 @@ origin is where the robot STARTED and +x is the direction it was facing, so
 space the lidar has already seen and that is free of furniture.
 """
 
-import time
+import time, os, random
 
 import rclpy
 from geometry_msgs.msg import PoseStamped
@@ -25,14 +25,28 @@ from rclpy.executors import ExternalShutdownException
 from rclpy.time import Time
 from tf2_ros import Buffer, TransformListener
 
-# Edit these. Each robot has its own map frame, so the same numbers mean
-# different places in the Gazebo world. These routes head in opposite
-# directions (tiago1 spawns at y=-0.7, tiago2 at y=+0.7) so they don't meet.
-ROUTES = {
-    "tiago1": [(1.0, 0.0), (1.0, -1.0), (0.0, -1.0), (0.0, 0.0)],
-    "tiago2": [(1.0, 0.0), (1.0, 1.0), (0.0, 1.0), (0.0, 0.0)],
-    "default": [(1.0, 0.0), (1.0, 1.0), (0.0, 1.0), (0.0, 0.0)],
-}
+# Reads a list of waypoints from file, then randomly selects some of them for each robot
+# Takes a .csv file path, a number of waypoints per robot, a number of robots, and a robot name prefix
+# Returns a dictionary containing a list of waypoints for each robot to visit.
+def generate_routes(wp_path, num_waypoints=4, num_robots=2, robot_prefix="tiago"):
+    wp_list = []
+    routes  = {}
+
+    with open(wp_path) as f:
+        next(f) # I know there's a header because I put it there!
+        for idx, line in enumerate(f):
+            lineList = line.split(',')
+            wp_list.append((float(lineList[0]),float(lineList[1])))
+
+    for i in range(0, num_robots):
+        tempRoute = random.sample(wp_list, num_waypoints)
+        tempName  = robot_prefix + str(i+1)
+        routes[tempName] = tempRoute
+    # Copying this one from the previous, hard-coded solution, just in case it's important
+    # routes["default"] = [(1.0, 0.0), (1.0, 1.0), (0.0, 1.0), (0.0, 0.0)]
+    return routes
+    
+ROUTES = generate_routes(wp_path="valid_waypoints.csv")
 
 # Nav2 nodes that must be ACTIVE before a goal can be accepted.
 NAV2_NODES = ["controller_server", "planner_server", "bt_navigator"]
