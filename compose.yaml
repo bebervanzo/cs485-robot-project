@@ -1,0 +1,16 @@
+services:
+  tiago:
+    image: palrobotics/public-simulation-humble-public:latest
+    command: ["bash"]
+    working_dir: /workspace/project
+    stdin_open: true
+    tty: true
+    init: true
+    environment:
+      DISPLAY: ${DISPLAY}
+      LOCAL_XDG_RUNTIME_DIR: /tmp/local-xdg-runtime
+      QT_X11_NO_MITSHM: "1"
+    volumes:
+      - .:/workspace/project
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XDG_RUNTIME_DIR}:/tmp/local-xdg-runtime:ro
