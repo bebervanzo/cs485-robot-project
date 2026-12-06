@@ -1,22 +1,29 @@
-# README.md
+# Launch the TIAGo Patrol Simulation
 
-This is a placeholder! Wow!
+## 1. On the Ubuntu host
 
-current lauch instructions(this assumes you are running it in the folder called tiago_public_ws with all the files in the repo)
-killall -9 gazebo & killall -9 gzserver & killall -9 gzclient
+Open a terminal and copy/paste:
 
-cd ~/tiago_public_ws
+```bash
+cd ~/tiago_public_ws/tiago_docker_reset
+docker compose run --rm tiago
+```
 
-env -i HOME="$HOME" USER="$USER" \
-PATH=/usr/bin:/bin:/usr/sbin:/sbin \
-DISPLAY="${DISPLAY:-}" \
-XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}" \
-bash --noprofile --norc <<'BASH'
+## 2. Inside the Docker container
 
+When the prompt changes to something like `user@...:/workspace/project$`, copy/paste:
+
+```bash
+set -eo pipefail
 source /opt/ros/humble/setup.bash
-source "$HOME/tiago_public_ws/install/setup.bash"
+source "$HOST_TIAGO_WS/install/setup.bash"
+ros2 launch /workspace/project/multi_tiago_patrol.launch.py
+```
 
-ros2 launch "$HOME/tiago_public_ws/multi_tiago_patrol.launch.py" \
-> "$HOME/tiago_patrol_launch.log" 2>&1
+## Stop the simulation
 
-BASH
+Press `Ctrl+C` in the container terminal, then type:
+
+```bash
+exit
+```
