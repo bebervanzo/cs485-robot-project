@@ -1,0 +1,31 @@
+services:
+  tiago:
+    image: palrobotics/public-simulation-humble-public:latest
+    command: ["bash"]
+    working_dir: /workspace/project
+    stdin_open: true
+    tty: true
+    init: true
+    environment:
+      DISPLAY: ${DISPLAY}
+      LOCAL_XDG_RUNTIME_DIR: /tmp/local-xdg-runtime
+      QT_X11_NO_MITSHM: "1"
+      FASTDDS_BUILTIN_TRANSPORTS: UDPv4
+      HOST_TIAGO_WS: ${HOME}/tiago_public_ws
+    volumes:
+      - type: bind
+        source: .
+        target: /workspace/project
+      # Mount at the SAME absolute path used when the host overlay was built.
+      # This preserves absolute paths/symlinks in an isolated/symlink install.
+      - type: bind
+        source: ${HOME}/tiago_public_ws
+        target: ${HOME}/tiago_public_ws
+      - type: bind
+        source: /tmp/.X11-unix
+        target: /tmp/.X11-unix
+        read_only: false
+      - type: bind
+        source: ${XDG_RUNTIME_DIR}
+        target: /tmp/local-xdg-runtime
+        read_only: true
