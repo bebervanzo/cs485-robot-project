@@ -101,6 +101,7 @@ def robot_state_publisher(name):
             include_scoped_launch_py_description(
                 pkg_name='tiago_description',
                 paths=['launch', 'robot_state_publisher.launch.py'],
+                namespace=name,
                 launch_arguments={
                     'base_type': BASE_TYPE,
                     'arm_type': ARM_TYPE,
@@ -153,6 +154,7 @@ def robot_bringup_components(name):
             'ft_sensor': FT_SENSOR,
             'is_public_sim': IS_PUBLIC_SIM,
             'use_sim_time': USE_SIM_TIME,
+            'controller_manager_name': f'/{name}/controller_manager',
         },
     )
 
