@@ -43,8 +43,9 @@ def main(args=None):
         next(f)
         for idx, line in enumerate(f):
             lineList = line.split(',')
-            waypoints[(float(lineList[0]), float(lineList[1]))] = time.time()
-            # wow that's cursed. anyways 
+            waypoints[(float(lineList[0]), float(lineList[1]))] = time.time() + len(waypoints)
+            # wow that's cursed. anyways
+            # len(waypoints) ensures unique initial time values
 
     pat_sched = PatSched(wp_dict=waypoints)
     rclpy.spin(pat_sched)
