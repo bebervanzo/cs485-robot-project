@@ -3,7 +3,7 @@ from setuptools import find_packages, setup
 package_name = 'pat_sched'
 
 setup(
-    name=package_name,
+    name=pat_sched,
     version='0.0.0',
     packages=find_packages(exclude=['test']),
     data_files=[
@@ -13,8 +13,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='pseuudonym',
-    maintainer_email='pseuudonym@todo.todo',
+    maintainer='Taylor BeberVanzo',
+    maintainer_email='bebervan@sonoma.edu',
     description='TODO: Package description',
     license='TODO: License declaration',
     extras_require={
