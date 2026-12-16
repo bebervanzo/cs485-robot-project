@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>tiago_patrol</name>
+  <version>0.1.0</version>
+  <description>Multi-TIAGo randomized waypoint patrol simulation and evaluation.</description>
+  <maintainer email="cahillt@sonoma.edu">Multi-TIAGo Patrol team</maintainer>
+  <license>Not specified; contact the authors</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>lifecycle_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>nav2_simple_commander</exec_depend>
+  <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>nav2_map_server</exec_depend>
+  <exec_depend>nav2_amcl</exec_depend>
+  <exec_depend>nav2_bt_navigator</exec_depend>
+  <exec_depend>nav2_dwb_controller</exec_depend>
+  <exec_depend>nav2_regulated_pure_pursuit_controller</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == 'humble'">gazebo_ros</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == 'humble'">gazebo_ros2_control</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == 'humble'">launch_pal</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == 'humble'">tiago_description</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == 'humble'">pmb2_description</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == 'humble'">pal_hey5_description</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == 'humble'">pal_gripper_description</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == 'humble'">pal_robotiq_description</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == 'humble'">omni_base_description</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == 'humble'">pal_urdf_utils</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == 'humble'">pal_gazebo_worlds</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == 'humble'">pmb2_controller_configuration</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == 'humble'">tiago_controller_configuration</exec_depend>
+  <exec_depend condition="$ROS_DISTRO == 'humble'">tiago_gazebo</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>
